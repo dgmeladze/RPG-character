@@ -18,8 +18,15 @@ type EquipmentItem struct {
 	name      string
 	weight    int32
 }
+type ItemType int
+
+const (
+	HealthPotion ItemType = iota
+	ManaPotion
+)
 
 type Item struct {
+	itemType ItemType
 	name     string
 	effect   string
 	quantity int32
@@ -55,11 +62,13 @@ var character = Character{
 
 	inventory: []Item{
 		{
+			itemType: HealthPotion,
 			name:     "Health Potion",
 			effect:   "hp",
 			quantity: 1,
 		},
 		{
+			itemType: ManaPotion,
 			name:     "Mana Potion",
 			effect:   "mana",
 			quantity: 2,
@@ -137,7 +146,7 @@ func addHpCharacter() bool {
 		return false
 	}
 
-	if !checkItem("Health Potion") {
+	if !checkItem(HealthPotion) {
 		fmt.Println("У вас не осталось зелий здоровья!")
 		return false
 	}
@@ -157,7 +166,7 @@ func addManaCharacter() bool {
 		return false
 	}
 
-	if !checkItem("Mana Potion") {
+	if !checkItem(ManaPotion) {
 		fmt.Println("У вас не осталось зелий маны!")
 		return false
 	}
@@ -191,9 +200,9 @@ func removeItem(name string) {
 	}
 	fmt.Println(character.inventory)
 }
-func checkItem(name string) bool {
-	for i := 0; i < len(character.inventory); i++ {
-		if character.inventory[i].name == name {
+func checkItem(itemType ItemType) bool {
+	for _, item := range character.inventory {
+		if item.itemType == itemType {
 			return true
 		}
 	}
